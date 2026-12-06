@@ -10,7 +10,7 @@
 
 | ID | 分析報告（Report） | 執行計畫（Plan） | 生命週期狀態 | 進度 / 階段 | 關鍵阻斷點（Blockers）與驗證指標 |
 |---|---|---|---|---|---|
-| **001** | [001-g4-sm120-feasibility-and-delta.md](reports/001-g4-sm120-feasibility-and-delta.md) | [001-g4-sm120-qwen4-port.md](plans/001-g4-sm120-qwen4-port.md) | **狀態 2**：推進中子計畫 | **0%**（待執行 Phase 0） | **Blocker**：需於實際 Colab G4 實例確認 NVIDIA Driver / CUDA 13 支援、`x86_64` wheel 解析與可用磁碟空間（≥ 60 GB）。<br>**Gate 0**：產出 `reports/002-g4-runtime-probe.md` 決定 Go/No-Go。 |
+| **001** | [001-g4-sm120-feasibility-and-delta.md](reports/001-g4-sm120-feasibility-and-delta.md) | [001-g4-sm120-qwen4-port.md](plans/001-g4-sm120-qwen4-port.md) | **狀態 2**：推進中子計畫 | **10%**（Phase 0 探勘腳本已完成，待於 Colab G4 實機執行） | **Blocker**：需於實際 Colab G4 實例確認 NVIDIA Driver / CUDA 13 支援、`x86_64` wheel 解析與可用磁碟空間（≥ 60 GB）。<br>**Gate 0**：產出 `reports/002-g4-runtime-probe.md` 決定 Go/No-Go。 |
 
 > 狀態定義：狀態 1（調研參考，無 plan）、狀態 2（推進中子計畫，有 report 與 plan 且未結案）、狀態 3（已結案閉環，測試與驗證產物全數落盤）。
 
@@ -29,7 +29,7 @@
 
 ## 當前里程碑路線圖（001）
 
-- **Phase 0（下一步）**：編寫並於 Colab G4 執行 `tools/g4_probe.py`，量測 Driver、CUDA、VRAM、Host RAM、磁碟與 `x86_64` wheel 相容性，紀錄於 `reports/002-g4-runtime-probe.md`（**Gate 0**）。
+- **Phase 0（進行中）**：已建立 [tools/g4_probe.py](tools/g4_probe.py)，待於 Colab G4 實機執行以量測 Driver、CUDA、VRAM、Host RAM、磁碟與 `x86_64` wheel 相容性，紀錄於 `reports/002-g4-runtime-probe.md`（**Gate 0**）。
 - **Phase 1**：`x86_64` 相依配置、`hardware` 設定檔、`preflight.py` / `target.py` / `guard.py` 分流與單元測試。
 - **Phase 2**：`Ledger` / `Executor` 離散顯存池規劃、`HIBANA_SSD=0` 防呆與單元測試。
 - **Phase 3**：解除 QSA 等 SM 12.1 硬鎖，於 G4 點亮 `qwen4 --exact` 與 `fast`（**Gate 3**）。
